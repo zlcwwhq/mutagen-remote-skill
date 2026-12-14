@@ -70,8 +70,9 @@ commands that `remote` suggests include it.
   `remote -e GIT_REV="$(git describe --always --dirty)" python train.py`.
   A Git-mode session never synchronizes `.git` as files, so this doesn't
   apply there: each side has the project's repository at the same commit and
-  branch, with its own index, and `git` works on both. Commit on one side at a
-  time; the other side follows. See "Git on the other side" in
+  branch, with the same other branches and its own index, and `git` works on
+  both. Commit on one side at a time; the other side follows. Deleting a branch
+  deletes it on both sides. See "Git on the other side" in
   [troubleshooting.md](references/troubleshooting.md).
 
 `remote --help` lists the options and help topics of the installed `remote`.

@@ -78,6 +78,14 @@ session (not per endpoint) and implies `ignore.vcs: true`; combining it with
   pushed. Both systems need `git` 2.29 or later. If both commit and neither
   commit contains the other, `remote --conflicts` lists a repository conflict
   until one side runs `git reset` to the other's commit and commits again.
+- **Other branches** of the root repository are synchronized with their commits,
+  including deletions. A new session gives each endpoint the branches that only
+  the other has, without deleting any, so ask the user which branches should stay
+  on one system, and list patterns for them under `ignore.branches`
+  (`--ignore-branch` for `mutagen sync create`): `ignore: branches: ["local/*"]`.
+  `*` also matches slashes, and `!pattern` excepts branches. While an ignored
+  branch is checked out, `HEAD` isn't synchronized, with a warning. Tags and
+  submodules' branches stay on each endpoint.
 - **What an endpoint receives**: an endpoint applies its own rules here too,
   including to paths that it doesn't have yet. An excluded path isn't written
   and is reported as a warning, while the rest of its directory still arrives,

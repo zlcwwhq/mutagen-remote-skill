@@ -359,8 +359,8 @@ synchronizes `.git` as files, so the index problem below doesn't arise:
   either. A side without one gets it, with the other side's history and
   origin URL. When one side commits, amends, resets, or switches branches,
   the other moves `HEAD` and its branch there without touching files, and
-  Mutagen copies the commits, so they needn't be pushed. Other branches, tags,
-  stashes, the index, and configuration stay per side. Staged changes on the
+  Mutagen copies the commits, so they needn't be pushed. Tags, stashes, the
+  index, and configuration stay per side. Staged changes on the
   following side stay staged where Git can keep them; otherwise `remote` warns
   that they were unstaged.
 - If `git` there still fails with `not a git repository`, or reports a
@@ -379,6 +379,18 @@ synchronizes `.git` as files, so the index problem below doesn't arise:
   commit again; ask the user first if the commits
   matter to them. Two-way-resolved sessions follow alpha's commit instead,
   once the sides have agreed at least once.
+- Other branches are synchronized with their commits too, so creating, moving,
+  renaming, or deleting a branch on one side does the same on the other (only on
+  beta, in one-way modes). Don't delete a branch on one side to clean up only
+  that side. Branches that match the session's `ignore.branches` patterns, such
+  as `local/*`, stay on their side, and while one of them is checked out, `HEAD`
+  isn't synchronized, with a warning. If a branch isn't on the other side, check
+  whether it's ignored, or whether the installed release predates this.
+- If both sides commit on such a branch, `remote --conflicts` lists it with the
+  commands that resolve it: merge the other side's commit, or move one side's
+  branch to the other's commit, which gives up its commits, so ask the user
+  first. A branch that's checked out in a linked worktree (`git worktree`) isn't
+  changed there: `remote` reports the worktree.
 - A submodule (a nested repository with a commit checked out and an origin)
   has its files synchronized like any others, uncommitted changes included, and
   a repository of its own on each side, whose `.git` isn't synchronized:
